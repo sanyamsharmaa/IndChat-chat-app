@@ -1,9 +1,14 @@
-import admin from './firebaseAdmin.js';
+import admin, { isInitialized } from './firebaseAdmin.js';
 import { set } from 'mongoose';
 
 const sentToToken = async ( userId, token, title, body, data = {}) => {
     // console.log("sending to token-", userId, token, title, body, data)
     try {
+        if (!isInitialized || !admin.apps?.length) {
+            console.log("Skipping FCM notification: Firebase Admin is not initialized.");
+            return null;
+        }
+
         const message = {
             // userId,
             token,  // assuming one user has logged in single device otherview we were sending to array of tokens

@@ -1,16 +1,13 @@
-// get-chats
-
 import { Router } from 'express';
-import {getChats, findUser,storeFCMToken} from '../controllers/controllers.js'
+import { getChats, findUser, storeFCMToken } from '../controllers/controllers.js';
+import { protect } from '../middleware/auth.js';
+
 const routes = new Router();
 
-//get routes
+// Protected chat and user routes
+routes.post("/get-chats", protect, getChats);
+routes.post("/find-user", protect, findUser);
+routes.post("/store-fcm-token", protect, storeFCMToken);
 
-routes.post("/get-chats", getChats)
-routes.post("/find-user", findUser)
-routes.post("/store-fcm-token", storeFCMToken)
-// routes.post("/add-user", addNewUser)
-// routes.post("/use-streak", useStreak)
-
-export default routes
+export default routes;
 

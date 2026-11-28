@@ -22,17 +22,20 @@ import { messaging, getToken, onMessage } from './firebase.js';
 
 // const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY; // public VAPID key
 // const vapidKey = "BI00zkGZVJ1BgC4v9Bj8etmJ7PNFCWiTYCYTALf32JWSVsrknCwpMS4E4HG1fp3g322Yk2oS3dkPSE9y919WB58"; // public VAPID key
-const vapidKey = "BC61oyGYhXWWONN_F09O2Vlsh5bK4YJc4cTkEjDDgB6fhVYyaVLbCzGGms2W6JadeGcGi_eXhpWUT-zSxz19GBs"
+const vapidKey = "BAveDsFChiMLkGtH81i9Xv67WJCbgf4oU_ibX2U8yFmPK3WlE6CCMTcIcAHM9C2N6o0QQmK16SqbWk0Y-R00z2k"
 
 function getUserData() {
-  const value = document.cookie
-    .split("; ")
-    .find(row => row.startsWith("user="))
-    ?.split("=")[1];
+  try {
+    const value = document.cookie
+      .split("; ")
+      .find(row => row.startsWith("user="))
+      ?.split("=")[1];
 
-  // const data = "qqqqqqqqqqqqqqqq" 
-  const data = JSON.parse(decodeURIComponent(value)) 
-  return data;
+    if (!value) return null;
+    return JSON.parse(decodeURIComponent(value));
+  } catch (e) {
+    return null;
+  }
 }
 
 

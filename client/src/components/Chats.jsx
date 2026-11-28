@@ -1,12 +1,13 @@
 import React from 'react'
 import { connectSocket, getSocket } from '../utils/socketClient.js';
 import { useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { RiSendPlane2Fill } from "react-icons/ri";
 import instance from '../utils/Instance.js';
 import { FaUserPlus } from "react-icons/fa";
 // import {enabled, setEnabled, playrecieve, playsend} from '../utils/soundEffect.js'
 import soundObject from '../utils/soundEffect.js'
-import { MdOutlineNotificationsActive, MdOutlineNotificationsOff } from "react-icons/md";
+import { MdOutlineNotificationsActive, MdOutlineNotificationsOff, MdLogout } from "react-icons/md";
 import { RiCloseCircleFill } from "react-icons/ri";
 
 //Calling imports
@@ -91,17 +92,42 @@ function MessageBubble({ message, isOwn }) {
 }
 
 function getUserData() {
-  const value = document.cookie
-    .split("; ")
-    .find(row => row.startsWith("user="))
-    ?.split("=")[1];
+  try {
+    const value = document.cookie
+      .split("; ")
+      .find(row => row.startsWith("user="))
+      ?.split("=")[1];
 
-  const data = JSON.parse(decodeURIComponent(value))
-  return data;
+    if (!value) return null;
+    return JSON.parse(decodeURIComponent(value));
+  } catch (e) {
+    return null;
+  }
 }
 
 function Chats() {
+  const navigate = useNavigate();
   const userData = getUserData();
+
+  useEffect(() => {
+    if (!userData) {
+      navigate('/');
+    }
+  }, [userData, navigate]);
+
+  const handleLogout = async () => {
+    try {
+      await instance.post('/logout');
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      const socket = getSocket();
+      if (socket) {
+        socket.disconnect();
+      }
+      navigate('/');
+    }
+  };
   // console.log("user data",userData.name);
 
   // console.log("Sound Object in Chats", soundObject)
@@ -457,6 +483,13 @@ function Chats() {
                   title="Start New Chat"
                 >
                   <FaUserPlus size={18} />
+                </button>
+                <button
+                  onClick={handleLogout}
+                  className="p-2 rounded-full bg-gray-100 hover:bg-red-50 text-gray-600 hover:text-red-600 transition"
+                  title="Logout"
+                >
+                  <MdLogout size={18} />
                 </button>
                 <img src='https://res.cloudinary.com/dwhp05lqs/image/upload/v1764242078/fsfs_uwh7wk.png' width={35} alt="IndChat" />
               </div>

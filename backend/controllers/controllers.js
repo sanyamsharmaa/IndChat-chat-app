@@ -5,7 +5,10 @@ import fcmTokenModel from "../models/fcmToken.js";
 
 export const getChats = async (req, res) => {
     try {
-        const uid = req.body.id;
+        const uid = req.user?.id || req.body.id;
+        if (!uid) {
+            return res.status(400).json({ success: false, msg: "User ID is required" });
+        }
         // console.log("userId -", uid)
 
         const pipeline = [
@@ -106,7 +109,12 @@ export const findUser = async (req, res) => {
 
 export const storeFCMToken = async (req, res) => {
     try {
-        const { userId, token, platform } = req.body;
+        const userId = req.user?.id || req.body.userId;
+        const { token, platform } = req.body;
+        
+        if (!userId || !token) {
+            return res.status(400).json({ success: false, msg: "User ID and token are required" });
+        }
         
         let existingToken = await fcmTokenModel.findOne({ userId });
         if (existingToken) {

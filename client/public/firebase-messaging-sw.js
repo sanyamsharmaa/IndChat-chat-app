@@ -33,12 +33,13 @@ importScripts('https://www.gstatic.com/firebasejs/9.22.1/firebase-messaging-comp
 
 // configure with literal values (can't use import.meta.env here if file is in public)
 const firebaseConfig = {
-  apiKey: "AIzaSyAaycqKdusFRRSBJnfYbMsyT47ZDy35XtM",
-  authDomain: "indchat-88.firebaseapp.com",
-  projectId: "indchat-88",
-  messagingSenderId: "indchat-88.firebasestorage.app",
-  appId: "1:222093681928:web:7ca66bc847f84a80acf8bd",
-   measurementId: "G-71DTTJGEEZ"
+  apiKey: "AIzaSyBTBz5zQZpKqb4OreC-xy6FQ0Eyjm-hlcw",
+  authDomain: "indchat-88-5cc60.firebaseapp.com",
+  projectId: "indchat-88-5cc60",
+  storageBucket: "indchat-88-5cc60.firebasestorage.app",
+  messagingSenderId: "708828451473",
+  appId: "1:708828451473:web:a498602b999a9436bf2530",
+  measurementId: "G-DG08LMKDCJ"
 };
 
 firebase.initializeApp(firebaseConfig);

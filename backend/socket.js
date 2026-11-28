@@ -3,55 +3,52 @@ import msg_module from "./models/msgModal.js";
 import chat_module from "./models/chatModal.js";
 import mongoose from "mongoose";
 import cookie from 'cookie';
+import jwt from 'jsonwebtoken';
 import sentToToken from "./services/sendToToken.js";
 import fcmTokenModel from "./models/fcmToken.js"
 import user_module from "./models/userModal.js";
 const onlineUsers = new Map(); // mapping for users and sockets
 
 
-// handling for multiple sessions for single user
-// function addUserSocket(userId, socketId) {
-//   if (!onlineUsers.has(userId)) {
-//     onlineUsers.set(userId, new Set());
-//   }
-//   onlineUsers.get(userId).add(socketId);
-// }
-
-// function removeUserSocket(userId, socketId) {
-//   if (!onlineUsers.has(userId)) return;
-
-//   const set = onlineUsers.get(userId);
-//   set.delete(socketId);
-
-//   if (set.size === 0) {
-//     onlineUsers.delete(userId);
-//   }
-// }
-
-// function getSocketsForUser(userId) {
-//   const set = onlineUsers.get(userId);
-//   return set ? [...set] : [];
-// }
-
-
 function socketHandler(io) {
 
     io.use((socket, next) => {
         try {
-            // The handshake headers contain cookies as a string
             const cookieHeader = socket.handshake.headers?.cookie || '';
             const cookies = cookie.parse(cookieHeader || '');
-            const user = cookies?.user; // token comes from res.cookie('token', ...)
 
-            if (!user) {
-                // console.log("cookie header-", socket.handshake.headers?.cookie)
-                return next(new Error('Authentication error: missing user in cookie'));
+            let userId = null;
+            let userObj = null;
+
+            // 1. Verify JWT token from cookie or handshake auth
+            const token = cookies?.token || socket.handshake.auth?.token;
+            if (token) {
+                try {
+                    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'indchat_jwt_secret_key_2026');
+                    userId = decoded.id;
+                    userObj = decoded;
+                } catch (e) {
+                    console.warn('Socket JWT verification failed:', e.message);
+                }
             }
 
-            // attach minimal safe info
-            //   socket.user = { id: payload.id, email: payload.email };
-            //   socket.userId = payload.id;
-            socket.user = user;
+            // 2. Fallback to 'user' cookie to preserve existing sessions
+            if (!userId && cookies?.user) {
+                try {
+                    const parsedUser = JSON.parse(decodeURIComponent(cookies.user));
+                    userId = parsedUser.id;
+                    userObj = parsedUser;
+                } catch (e) {
+                    console.warn('Socket user cookie parse failed:', e.message);
+                }
+            }
+
+            if (!userId) {
+                return next(new Error('Authentication error: Missing or invalid credentials'));
+            }
+
+            socket.userId = userId;
+            socket.user = userObj;
             return next();
 
         } catch (err) {
@@ -61,15 +58,7 @@ function socketHandler(io) {
     });
 
     io.on("connection", (socket) => {
-
-        const value = socket.handshake.headers.cookie
-            .split("; ")
-            .find(row => row.startsWith("user="))
-            ?.split("=")[1]
-        const userId = JSON.parse(decodeURIComponent(value)).id
-        // socket.handshake.headers.cookie?.id;
-
-        // addUserSocket(userId, socket.id);
+        const userId = socket.userId;
         onlineUsers.set(userId, socket.id);
 
         socket.on("disconnect", () => {

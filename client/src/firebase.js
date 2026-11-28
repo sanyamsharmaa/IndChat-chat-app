@@ -6,18 +6,13 @@ import { getMessaging, getToken, onMessage, isSupported  } from 'firebase/messag
 // console.log("projectId", import.meta.env.VITE_FIREBASE_PROJECT_ID)
 
 const firebaseConfig = {
-//   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-//   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-//   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-//   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-//   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-//   appId: import.meta.env.VITE_FIREBASE_APP_ID
-  apiKey: "AIzaSyAaycqKdusFRRSBJnfYbMsyT47ZDy35XtM",
-  authDomain: "indchat-88.firebaseapp.com",
-  projectId: "indchat-88",
-  messagingSenderId: "indchat-88.firebasestorage.app",
-  appId: "1:222093681928:web:7ca66bc847f84a80acf8bd",
-   measurementId: "G-71DTTJGEEZ"
+  apiKey: "AIzaSyBTBz5zQZpKqb4OreC-xy6FQ0Eyjm-hlcw",
+  authDomain: "indchat-88-5cc60.firebaseapp.com",
+  projectId: "indchat-88-5cc60",
+  storageBucket: "indchat-88-5cc60.firebasestorage.app",
+  messagingSenderId: "708828451473",
+  appId: "1:708828451473:web:a498602b999a9436bf2530",
+  measurementId: "G-DG08LMKDCJ"
 };
 
 // Initialize Firebase
