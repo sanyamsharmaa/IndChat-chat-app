@@ -6,7 +6,9 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const keyPath = path.join(__dirname, 'serviceAccountKey.json');
+const keyPath = process.env.NODE_ENV === 'production'
+  ? '/etc/secrets/serviceAccountKey.json'
+  : path.join(__dirname, 'serviceAccountKey.json');
 
 let isInitialized = false;
 
