@@ -15,7 +15,7 @@ import { RiCloseCircleFill } from "react-icons/ri";
 import { MdCall } from "react-icons/md";
 import { CurrentCall } from './CurrentCall.jsx';
 import { IncomingCallScreen } from './IncomingCallScreen.jsx';
-import { VideoCallTile } from './vedioCallTile.jsx';
+import { VideoCallTile } from './VedioCallTile.jsx';
 
 import useWebRTC from '../hooks/useWebRTC.js'
 

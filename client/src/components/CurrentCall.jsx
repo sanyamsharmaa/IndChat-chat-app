@@ -1,6 +1,6 @@
 import { FiMic, FiMicOff, FiCamera, FiVideoOff, FiVideo } from 'react-icons/fi';
 import { RiCloseFill } from 'react-icons/ri';
-import { VideoCallTile } from './vedioCallTile';
+import { VideoCallTile } from './VedioCallTile.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 
