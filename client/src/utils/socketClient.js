@@ -5,7 +5,7 @@ export function connectSocket() {
   console.log("creating connection")
   if (!socket) {
     socket = io(
-      // 'http://localhost:8000',
+      import.meta.env.VITE_API_URL || undefined,
        {
       withCredentials: true, // required for cookies on cross-origin
       // auth: {} // optional if you prefer sending token in auth instead
