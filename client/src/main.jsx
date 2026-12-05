@@ -15,7 +15,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 // import { getMessaging, getToken, onMessage } from 'firebase/messaging';
-import instance from './utils/Instance.js';
+// import instance from './utils/Instance.js';
 // import { initializeApp } from "firebase/app";
 import { messaging, getToken, onMessage } from './firebase.js';
 
