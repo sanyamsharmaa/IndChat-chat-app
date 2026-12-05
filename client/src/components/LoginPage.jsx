@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import instance from '../utils/Instance';
+import instance from '../utils/instance.js';
 import { useNavigate } from 'react-router-dom';
 
 export default function LoginPage() {

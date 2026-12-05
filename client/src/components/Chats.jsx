@@ -3,7 +3,7 @@ import { connectSocket, getSocket } from '../utils/socketClient.js';
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RiSendPlane2Fill } from "react-icons/ri";
-import instance from '../utils/Instance.js';
+import instance from '../utils/instance.js';
 import { FaUserPlus } from "react-icons/fa";
 // import {enabled, setEnabled, playrecieve, playsend} from '../utils/soundEffect.js'
 import soundObject from '../utils/soundEffect.js'
